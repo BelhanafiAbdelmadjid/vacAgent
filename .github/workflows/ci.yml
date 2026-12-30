@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: ${{ matrix.os }} / Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            python: "3.11"
+          - os: macos-latest
+            python: "3.12"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install test and build dependencies
+        run: python -m pip install '.[test]' build
+      - name: Lint and test with synthetic data
+        run: |
+          ruff check vacagent tests scripts
+          ruff format --check vacagent tests scripts
+          python -m pytest -q
+      - name: Build and inspect distributions
+        run: |
+          python -m build
+          python scripts/check_release.py dist
+      - name: Check the installed CLI outside the repository
+        run: |
+          python -m pip install --no-deps --force-reinstall dist/*.whl
+          cd "$(mktemp -d)"
+          export VACAGENT_HOME="$PWD/config"
+          vacagent --version
+          vacagent init --model example
+          mkdir samples
+          touch samples/fixture.dmg
+          printf 'n\n' | vacagent clean "$PWD/samples" --must-act --files-only
+          test -f samples/fixture.dmg

@@ -1,0 +1,6 @@
+include README.md CONTRIBUTING.md SECURITY.md
+include .env.example conf.example.json
+include docs/guide.fr.md
+include scripts/check_release.py
+recursive-include tests *.py
+global-exclude .env conf.json *.py[cod] *.log *.jsonl rapport.html .DS_Store

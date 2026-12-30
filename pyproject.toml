@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vacagent"
+version = "0.6.0"
+description = "Review and organize files with local language models, LangGraph and LM Studio"
+readme = "README.md"
+keywords = ["cli", "file-organization", "langgraph", "lm-studio", "local-ai"]
+classifiers = [
+    "Environment :: Console",
+    "Operating System :: MacOS :: MacOS X",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Utilities",
+]
+requires-python = ">=3.11"
+dependencies = [
+    "langgraph>=1.0,<2",
+    "langsmith>=0.4,<1",
+    "httpx>=0.27,<1",
+    "rich>=14,<16",
+    "pydantic>=2.7,<3",
+    "python-dotenv>=1,<2",
+    "pypdf>=6.1,<7",
+    "pillow>=12,<14",
+    "pillow-heif>=1,<2",
+    "pypdfium2>=4.30,<6; sys_platform != 'darwin'",
+]
+
+[project.urls]
+Repository = "https://github.com/BelhanafiAbdelmadjid/vacAgent"
+Issues = "https://github.com/BelhanafiAbdelmadjid/vacAgent/issues"
+
+[project.optional-dependencies]
+test = ["pytest>=8,<10", "ruff>=0.11,<1"]
+
+[project.scripts]
+vacagent = "vacagent.cli:main"
+
+[tool.setuptools]
+include-package-data = false
+
+[tool.setuptools.packages.find]
+include = ["vacagent", "vacagent.*"]
+namespaces = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "UP"]
