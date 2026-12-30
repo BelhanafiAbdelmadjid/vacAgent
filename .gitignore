@@ -1,0 +1,44 @@
+# Private settings, keys and local runs
+.env
+.env.*
+!.env.example
+*.env
+.envrc
+conf.json
+conf.json.*
+conf.local.json
+*.pem
+*.key
+*.p8
+*.p12
+*.pfx
+*.jks
+*.har
+*.log
+*.jsonl
+rapport.html
+.vacagent/
+.vacagent-review/
+runs/
+
+# Python environments, caches and distributions
+.venv*/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage*
+htmlcov/
+build/
+dist/
+
+# Editors and operating systems
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*~
